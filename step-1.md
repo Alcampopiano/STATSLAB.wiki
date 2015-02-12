@@ -8,7 +8,7 @@ Usage:
 
 Inputs:
 
-**condnames **- a cell array of condition labels. For example,
+**condnames**- a cell array of condition labels. For example,
 
 `{'AE' 'AH' 'SE' 'SH'}`
 

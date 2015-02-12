@@ -94,8 +94,7 @@ This would reduce the data for each subject down to the IC listed in the text fi
 Finally, here are some examples of ExtractData.m as it would look in the MATLAB
 command line.
 
-`[STATS]=ExtractData({'AE' 'AH' 'SE' 'SH'}, [], [2 2],'ww','Occipital_Analysis','scalpchan',{'A23', 'A24' })`
-***
+*** `[STATS]=ExtractData({'AE' 'AH' 'SE' 'SH'}, [], [2 2],'ww','Occipital_Analysis','scalpchan',{'A23', 'A24' })`
 
 
 This would extract data from the listed scalp sites, and save the STATS structure with

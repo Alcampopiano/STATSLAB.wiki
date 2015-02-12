@@ -95,11 +95,15 @@ Finally, here are some examples of ExtractData.m as it would look in the MATLAB
 command line.
 
 `[STATS]=ExtractData({'AE' 'AH' 'SE' 'SH'}, [], [2 2],'ww','Occipital_Analysis','scalpchan',{'A23', 'A24' })`
+***
+
 
 This would extract data from the listed scalp sites, and save the STATS structure with
 the filename STATS_Occipital_Analysis.mat. If I wanted IC data I could enter,
 
 `[STATS]=ExtractData({'AE' 'AH' 'SE' 'SH'}, 'condfiles_icamax_analysis.mat', [2 2],'ww','icamax_analysis','icamax', 'wwICfile.txt')`
+***
+
 
 This would load the file condfiles_icamax_analysis.mat instead of displaying a browser
 for you to choose the files (if you had manually loaded the files once before). The data would be reduced to the ICs in wwICfile.txt and data at the site with the max weight for those components would be extracted. The STATS structure would be saved as STATS_icamax_analysis.mat. After successfully running ExtractData.m, you will have one file for each subject that holds the extracted data. These files are in the native MATLAB format (.mat). Original filenames are preserved but with the word “extracted” appended to them.

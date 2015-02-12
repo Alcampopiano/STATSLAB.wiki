@@ -194,11 +194,11 @@ I know this seems strange, but this configuration denotes (AE-AH) - (SE-SH), in 
 Note that the contrast matrices go in a specific order. That is, Factor A contrasts,
 followed by Factor B contrasts, and then followed by the interaction contrast. You must specify all three. If you are not interested in looking at, for example, any factor B comparisons at all, you must still type contrasts for that factor. Just don’t bother interpreting the results later on, if that is what you want. In most cases, you will want to look at at least one comparison for each factor and interaction. Let’s look at more examples. What if we only have one factor, as in a 1x3 design? All possible (non- pooled) linear contrasts would look like this,
 
-[1 -1 0; 1 0 -1; 0 1 -1]'
+`[1 -1 0; 1 0 -1; 0 1 -1]'`
 
 Thus, for your 1X3 design, there are 3 contrasts: (1) condition 1 minus condition 2, (2) condition 1 minus condition 3, and (3) condition 2 minus condition 3. In the MATLAB command line it would appear like so,
 
-`[STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 -1 0; 1 0 -1; 0 1 -1]')`
+    `[STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 -1 0; 1 0 -1; 0 1 -1]')`
 
 Okay, now something trickier. Let us say we have a 2X4 design. Note that there are 8
 conditions. Conditions 1:4 belong to the first level of factor A, and conditions 5:8 belong
@@ -249,6 +249,8 @@ statistics for a between-within design. So in the case of a between-within desig
 
 Here you can see that varargin now holds an appropriate one-way contrast (which is
 used across all levels of factor A) as well as some new labels. These new labels are basically broad titles for each level, starting with factor A, then followed by factor B. STATSLAB now knows to do two separate single-subject analyses, one comparing ‘Happy’ and ‘Sad’ faces at the ‘Young’ level of factor A, and another analysis comparing ‘Happy’ and ‘Sad’ faces at the ‘Old’ level of factor A. If you had a 2x3 between-within analysis, and you wished to perform single-subject statistics, it would look like this,
-[STATS]=SubjectStatistics('STATS_BWAnalysis.mat',0.05,[1 -1 0; 1 0 -1; 0 1 -1]’,{'Young','Old'},{'Happy','Sad', 'Fearful'})
+
+    [STATS]=SubjectStatistics('STATS_BWAnalysis.mat',0.05,[1 -1 0; 1 0 -1; 0 1 -1]’,{'Young','Old'},{'Happy','Sad', 'Fearful'})
+
 Notice that I have an appropriate contrast matrix (three comparisons being made which
 will be applied to each level of factor A) and the labels correctly denote 2 levels for factor A and 3 levels for factor B. As stated, these changes to the contrasts matrix and the additional labels only apply when doing single-subject statistics for a between-within design. After running SubjectStatistics.m and GroupStatistics.m all of the results are, as usual, stored in the same STATS structure you have been using all along.

@@ -189,41 +189,64 @@ Finally, because this is a factorial design, we can look at the interaction. Her
 
 I know this seems strange, but this configuration denotes (AE-AH) - (SE-SH), in other words, the difference of the difference, which is by definition an interaction. Altogether, GroupStatistics.m in the command line would look like this if we specified all non-pooled linear contrasts for each factor and the interaction, and used alpha = .05.
 
-    ￼[STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 0 -1 0; 0 1 0 -1]’, [1 -1 0 0; 0 0 1 -1]’, [1 -1 -1 1]’)
+    ￼[STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 0 -1 0; 0 1 0 -1]', [1 -1 0 0; 0 0 1 -1]', [1 -1 -1 1]')
 
 Note that the contrast matrices go in a specific order. That is, Factor A contrasts,
 followed by Factor B contrasts, and then followed by the interaction contrast. You must specify all three. If you are not interested in looking at, for example, any factor B comparisons at all, you must still type contrasts for that factor. Just don’t bother interpreting the results later on, if that is what you want. In most cases, you will want to look at at least one comparison for each factor and interaction. Let’s look at more examples. What if we only have one factor, as in a 1x3 design? All possible (non- pooled) linear contrasts would look like this,
-[1 -1 0; 1 0 -1; 0 1 -1]’
+
+[1 -1 0; 1 0 -1; 0 1 -1]'
+
 Thus, for your 1X3 design, there are 3 contrasts: (1) condition 1 minus condition 2, (2) condition 1 minus condition 3, and (3) condition 2 minus condition 3. In the MATLAB command line it would appear like so,
-[STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 -1 0; 1 0 -1; 0 1 -1]’)
+
+`[STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 -1 0; 1 0 -1; 0 1 -1]')`
+
 Okay, now something trickier. Let us say we have a 2X4 design. Note that there are 8
 conditions. Conditions 1:4 belong to the first level of factor A, and conditions 5:8 belong
 to the second level of factor A. Here are the contrasts matrices for all possible
 comparisons for factor A,
-[1 0 0 0 -1 0 0 0; 0 1 0 0 0 -1 0 0; 0 0 1 0 0 0 -1 0; 0 0 0 1 0 0 0 -1]’
+
+`[1 0 0 0 -1 0 0 0; 0 1 0 0 0 -1 0 0; 0 0 1 0 0 0 -1 0; 0 0 0 1 0 0 0 -1]'`
+
 Notice that the semicolon separates each comparison that is being made across levels of factor A. For example the first contrast is comparing condition 1 with condition 5, the
 ￼second contrast is comparing condition 2 with condition 6, and so on. Here is an example of some factor B comparisons (I won’t do them all),
-[1 -1 0 0 0 0 0 0; 0 0 1 -1 0 0 0 0; 0 0 0 0 1 -1 0 0; 0 0 0 0 0 0 1 -1]’ Here the first contrast compares condition 1 to 2, the second compares condition 3 to 4, and the very last contrast compares condition 7 to 8. Now for this design here are all possible interaction contrasts,
-[1 -1 0 0 -1 1 0 0; 0 1 -1 0 0 -1 1 0; 0 0 1 -1 0 0 -1 1]’
+
+`[1 -1 0 0 0 0 0 0; 0 0 1 -1 0 0 0 0; 0 0 0 0 1 -1 0 0; 0 0 0 0 0 0 1 -1]'`
+
+Here the first contrast compares condition 1 to 2, the second compares condition 3 to 4, and the very last contrast compares condition 7 to 8. Now for this design here are all possible interaction contrasts,
+
+`[1 -1 0 0 -1 1 0 0; 0 1 -1 0 0 -1 1 0; 0 0 1 -1 0 0 -1 1]'`
+
 Notice that is this design there are three possible interactions that we could test.
 Remember that the interaction is simply the difference of the difference. For example
 the first interaction contrast compares (condition 1 - condition 2) - (condition 5 -
 condition 6).
 I am not sure why I left the easiest example for last, but for the sake of completeness,
 here is what a two group comparison would look like (as in a t-test design),
-[1 -1]’
+
+[1 -1]'
+
 Lastly, if you want to see what all possible contrasts look like for your 1-way design, you can type this into the command line and enter the number of conditions as the input argument,
-[conA]=con1way(number_of_conditions)
+
+`[conA]=con1way(number_of_conditions)`
+
 Or if you have a factorial design,
-[conA conB conAB]=con2way(number_of_FactorA_levels, number_of_FactorB_levels)
+
+`[conA conB conAB]=con2way(number_of_FactorA_levels, number_of_FactorB_levels)`
+
 This will generate all possibilities for you to look at. I suggest using con1way or con2way to better understand how linear contrasts work based on different types of designs. These functions by default will show you pooled comparisons, which you may or may not actually want to test statistically. So learn how things work using these
 ￼functions and these examples, and enter your own contrasts based on your research question. If you have a design with many levels and perhaps 2 factors, you will see that the number of possible comparisons is immense and this can increase type I error. To control for multiple comparisons STATSLAB uses the Rom (1990) method recommended by Wilcox (2012). As usual, the more contrasts you make for a given factor, the harder it will be to reject the null hypothesis. Keep your designs small, it will make life easier.
-! Conducting single-subject statistics is done in a very similar way to group statistics. Here we would use the function SubjectStatistics.m,
+
+Conducting single-subject statistics is done in a very similar way to group statistics. Here we would use the function SubjectStatistics.m,
+
 Usage:
-[STATS]=SubjectStatistics(STATS,alpha,varargin)
+
+`[STATS]=SubjectStatistics(STATS,alpha,varargin)`
+
 All input arguments for SubjectStatistics.m are identical to those in GroupStatistics.m (although there is no nsamp argument in SingleSubject.m). There is one important exception: If you have a between-within (mixed) design, it is by definition only possible to calculate single-subject statistics for your within subjects conditions. For example, say we have a 2x2 between-within design comparing older and younger folks to happy and sad faces. Keep in mind that it is imperative in this type of design to consider factor A as the between subjects factor. Condition 1 is ‘Young_Happy’, condition 2 is ‘Young_Sad’, condition 3 is ‘Old_Happy’, and condition 4 is ‘Old_Sad’. Since age is our between-subjects variable, we may only compare calculate single-subject statistics across levels of factor B because that is our within-subjects variable (face type). In essence we would conduct two 1-way tests: condition 1 minus condition 2, and then condition 3 minus condition 4. No interaction is possible when doing single-subject
 statistics for a between-within design. So in the case of a between-within design and single-subject statistics, STATSLAB requires some additional information in varargin beyond what is expected in GroupStatistics.m. Here is an example,
-[STATS]=SubjectStatistics('STATS_BWAnalysis.mat',0.05,[1 -1]’, {'Young','Old'},{'Happy','Sad'})
+
+    [STATS]=SubjectStatistics('STATS_BWAnalysis.mat',0.05,[1 -1]’, {'Young','Old'},{'Happy','Sad'})
+
 Here you can see that varargin now holds an appropriate one-way contrast (which is
 used across all levels of factor A) as well as some new labels. These new labels are basically broad titles for each level, starting with factor A, then followed by factor B. STATSLAB now knows to do two separate single-subject analyses, one comparing ‘Happy’ and ‘Sad’ faces at the ‘Young’ level of factor A, and another analysis comparing ‘Happy’ and ‘Sad’ faces at the ‘Old’ level of factor A. If you had a 2x3 between-within analysis, and you wished to perform single-subject statistics, it would look like this,
 [STATS]=SubjectStatistics('STATS_BWAnalysis.mat',0.05,[1 -1 0; 1 0 -1; 0 1 -1]’,{'Young','Old'},{'Happy','Sad', 'Fearful'})

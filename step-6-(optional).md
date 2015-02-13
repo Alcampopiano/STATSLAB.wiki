@@ -3,40 +3,74 @@ Pearson’s r is impossible to interpret without seeing a scatterplot of the dat
 ￼visualization of the likelihood of a LOWESS curve passing through any given point in
 the scatterplot. The folder Demo/Scatterplots has some example figures. Let’s look at
 how to use SlopeCI.m and LowessCI.m.
+
 Usage:
-[STATS]=SlopeCI(STATS,infodisplay,Xlabel,Ylabel,msplot,CI_color,colorlimit)
-STATS - The filename of the STATS structure.
-Infodisplay - A numerical flag (0 or 1). Set to 1 if you would like to see your contrasts,
+
+`[STATS]=SlopeCI(STATS,infodisplay,Xlabel,Ylabel,msplot,CI_color,colorlimit)`
+
+**STATS** - The filename of the STATS structure.
+
+**Infodisplay** - A numerical flag (0 or 1). Set to 1 if you would like to see your contrasts,
 condition names, Xlabels, and Ylabels.
-Xlabel - String that indicates the X variable (EEG data). Must be the same Xlabel used
+
+**Xlabel** - String that indicates the X variable (EEG data). Must be the same Xlabel used
 when running WinBootCor.m. For example if condition 1 for the SD study was used in a
 correlation when you ran WinBootCor.m you could enter,
-'AE'
+
+`'AE'`
+
 Or if a contrast was used, use the label that you gave it when you ran WinBootCor.m. For example,
-'interaction'
-Ylabel - A string indicating your Y variable(s) (correlates) Must be the same Ylabel used when running WinBootCor.m. For example,
-'RTs'
-msplot - a number indicating the millisecond latency at which to make the scatterplot CI_color - the color of the CI and prediction band. This is in the form of an RGB triplet. For a gray CI enter,
-[.5 .5. 5]
-￼colorlimit - the color that the CI will fade to as it increases in width. I like when the CI fades into the background of the figure, when the relationship is most uncertain (i.e., when the CI is widest). So, for most cases you can make it fade to white by entering, [1 1 1]
+
+`'interaction'`
+
+**Ylabel** - A string indicating your Y variable(s) (correlates) Must be the same Ylabel used when running WinBootCor.m. For example,
+
+`'RTs'`
+
+**msplot** - a number indicating the millisecond latency at which to make the scatterplot CI_color - the color of the CI and prediction band. This is in the form of an RGB triplet. For a gray CI enter,
+
+`[.5 .5. 5]`
+
+**￼colorlimit** - the color that the CI will fade to as it increases in width. I like when the CI fades into the background of the figure, when the relationship is most uncertain (i.e., when the CI is widest). So, for most cases you can make it fade to white by entering, 
+
+`[1 1 1]`
+
 SlopeCI.m would look like this in the command line,
-[STATS]=SlopeCI('STATS_Analysis.mat',1,'AE','RTs',170,[.4 .4 .4],[1 1 1])
+
+`[STATS]=SlopeCI('STATS_Analysis.mat',1,'AE','RTs',170,[.4 .4 .4],[1 1 1])`
+
 This command would produce a scatterplot at 170ms, with the amplitudes from the “AE” condition on the X axis, and the RTs on the Y axis. The CI would be grayish, and would fade to white as the CI became wider.
 The inputs to LowessCI.m are similar to SlopeCI.m, with a few differences that have to do with the bootstrapping and kernel density estimates.
+
 Usage:
-[STATS]=LowessCI(STATS,infodisplay,Xlabel,Ylabel,msplot,nboot,span,nbins)
-STATS - The filename of the STATS structure.
-Infodisplay - A numerical flag (0 or 1). Set to 1 if you would like to see your contrasts,
+
+`[STATS]=LowessCI(STATS,infodisplay,Xlabel,Ylabel,msplot,nboot,span,nbins)`
+
+**STATS** - The filename of the STATS structure.
+
+**Infodisplay** - A numerical flag (0 or 1). Set to 1 if you would like to see your contrasts,
 condition names, Xlabels, and Ylabels.
-Xlabel - String that indicates the X variable (EEG data). Must be the same Xlabel used
+
+**Xlabel** - String that indicates the X variable (EEG data). Must be the same Xlabel used
 when running WinBootCor.m. For example if condition 1 for the SD study was used in a
 correlation when you ran WinBootCor.m you could enter,
-'AE'
+
+`'AE'`
+
 Or if a contrast was used, use the label that you gave it when you ran WinBootCor.m. For example,
-'interaction'
-Ylabel - A string indicating your Y variable(s) (correlates) Must be the same Ylabel used when running WinBootCor.m. For example,
-'RTs'
-msplot - a number indicating the millisecond latency at which to make the scatterplot nboot - number of bootstrap LOWESS samples
-span - number in range 0 to 1, indicates size of sliding window (percent of data to use) nbins - number of vertical bins in which to calculate kernel density.
-Altogether, LowessCI would look like this in the command line, [STATS]=LowessCI('STATS_Analysis.mat',1,'AE','RTs',170,1000,.4,1000)
+
+`'interaction'`
+
+**Ylabel** - A string indicating your Y variable(s) (correlates) Must be the same Ylabel used when running WinBootCor.m. For example,
+
+`'RTs'`
+
+**msplot** - a number indicating the millisecond latency at which to make the scatterplot nboot - number of bootstrap LOWESS samples
+
+**span** - number in range 0 to 1, indicates size of sliding window (percent of data to use) nbins - number of vertical bins in which to calculate kernel density.
+
+Altogether, LowessCI would look like this in the command line, 
+
+`[STATS]=LowessCI('STATS_Analysis.mat',1,'AE','RTs',170,1000,.4,1000)`
+
 Keep in mind that when using LowessCI.m the larger the number of bootstrap samples (nboot) and number of bins (nbins) the longer it will take to produce the figure. Play around with the different input arguments to see how they affect the visualization.

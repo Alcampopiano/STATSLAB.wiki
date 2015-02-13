@@ -73,7 +73,9 @@ Or if a contrast was used, use the label that you gave it when you ran WinBootCo
 
 **msplot** - a number indicating the millisecond latency at which to make the scatterplot nboot - number of bootstrap LOWESS samples
 
-**span** - number in range 0 to 1, indicates size of sliding window (percent of data to use) nbins - number of vertical bins in which to calculate kernel density.
+**span** - number in range 0 to 1. The size of the neighbourhood of points which are allowed to influence the smoothed data in each window. Increasing span increases the smoothness of the smoother. Decreasing span makes the smoother more jagged. Cleveland (1979) recommends to use a span that is as high as possible (smooth) without distorting the pattern in the data. Start with .5 and adjust as needed.
+
+**nbins** - number of vertical bins in which to calculate kernel density.
 
 Altogether, LowessCI would look like this in the command line, 
 

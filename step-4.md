@@ -32,7 +32,7 @@ Let me translate. These options first indicate a factor (A, B, or the interactio
 So in this case no interaction plot would be generated. Altogether, GroupFigure.m looks
 like this in the command line,
 
-`[STATS]=GroupFigure('STATS_GFA_Analysis.mat',1,'FactorA', [1 2], 'FactorAB', 1, 'FactorB', [1 2]);`
+    [STATS]=GroupFigure('STATS_GFA_Analysis.mat',1,'FactorA', [1 2], 'FactorAB', 1, 'FactorB', [1 2]);
 
 Notice that the order in which you enter the factors does not matter. For the SD study,
 the above example is equivalent to using the ‘all’ option (as all 5 contrasts were specified). If you wish to see what the group results would look like if you had not resampled from the subjects (only the trials), simply use the function GroupFigure_sample.m, which has identical inputs to GroupFigure.m. For example,
@@ -79,13 +79,10 @@ Here are some examples of what SubjectFigure.m looks like in the command line wi
 various visualization options. The last example produces the figures found in the folder
 Demo/SubjectFigure.
 
-    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1,'FactorB’, [1 2], 'wave',
-'diffcol', [0 0 0], 'CIcol', [0 0 .9], 'yaxis', [-4 4]);
+    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1,'FactorB’, [1 2], 'wave','diffcol', [0 0 0], 'CIcol', [0 0 .9], 'yaxis', [-4 4]);
 
     [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'FactorB', [1 2], 'diff');
 
-    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'FactorB’, [1 2], 'diff',
-'caxis', [-4 4]);
+    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'FactorB’, [1 2], 'diff', 'caxis', [-4 4]);
 
-    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'all', 'CI_MOE', 'caxis',
-[-4 4], 'zaxis', [0 1.5]);
+    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'all', 'CI_MOE', 'caxis', [-4 4], 'zaxis', [0 1.5]);

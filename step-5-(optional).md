@@ -79,7 +79,9 @@ This will give you r values, hence rw (winsorized Pearson’s r).
 
 This will give you p values.
 
-`￼figure; plot(STATS.xtimes,STATS.corr_results.Condition_label.Y_label.CI(1,:)) hold on`
+`￼figure; plot(STATS.xtimes,STATS.corr_results.Condition_label.Y_label.CI(1,:))`
+
+`hold on`
 
 `plot(STATS.xtimes,STATS.corr_results. Condition_label.Y_label.CI(2,:))`
 

@@ -71,7 +71,9 @@ Or if a contrast was used, use the label that you gave it when you ran WinBootCo
 
 `'RTs'`
 
-**msplot** - a number indicating the millisecond latency at which to make the scatterplot nboot - number of bootstrap LOWESS samples
+**msplot** - a number indicating the millisecond latency at which to make the scatterplot 
+
+**nboot** - number of bootstrap LOWESS samples
 
 **span** - number in range 0 to 1. The size of the neighbourhood of points which are allowed to influence the smoothed data in each window. Increasing span increases the smoothness of the smoother. Decreasing span makes the smoother more jagged. Cleveland (1979) recommends to use a span that is as high as possible (smooth) without distorting the pattern in the data. Start with .5 and adjust as needed.
 

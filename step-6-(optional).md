@@ -83,4 +83,4 @@ Keep in mind that when using LowessCI.m the larger the number of bootstrap sampl
 
 ***
 
-![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/Scatterplots/SlopeCI_example.png)
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/Scatterplots/LowessCI_example.png)

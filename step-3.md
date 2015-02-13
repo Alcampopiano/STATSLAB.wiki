@@ -9,6 +9,7 @@ Let’s begin with how to use GroupStatistics.m.
 Usage:
 
 `[STATS]=GroupStatistics(STATS,alpha,nsamp,varargin)`
+
 **STATS** - this is the STATS structure filename as described above.
 
 **alpha** - arbitrary significance cutoff value. This will be corrected using Rom’s (1990) method for correcting for multiple comparisons.
@@ -43,7 +44,7 @@ Finally, because this is a factorial design, we can look at the interaction. Her
 
 I know this seems strange, but this configuration denotes (AE-AH) - (SE-SH), in other words, the difference of the difference, which is by definition an interaction. Altogether, GroupStatistics.m in the command line would look like this if we specified all non-pooled linear contrasts for each factor and the interaction, and used alpha = .05.
 
-￼    [STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 0 -1 0; 0 1 0 -1]’, [1 -1 0 0; 0 0 1 -1]’, [1 -1 -1 1]’)
+    [STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 0 -1 0; 0 1 0 -1]’, [1 -1 0 0; 0 0 1 -1]’, [1 -1 -1 1]’)
 
 Note that the contrast matrices go in a specific order. That is, Factor A contrasts,
 followed by Factor B contrasts, and then followed by the interaction contrast. You must specify all three. If you are not interested in looking at, for example, any factor B comparisons at all, you must still type contrasts for that factor. Just don’t bother interpreting the results later on, if that is what you want. In most cases, you will want to look at at least one comparison for each factor and interaction. Let’s look at more examples. What if we only have one factor, as in a 1x3 design? All possible (non- pooled) linear contrasts would look like this,
@@ -99,7 +100,7 @@ Usage:
 All input arguments for SubjectStatistics.m are identical to those in GroupStatistics.m (although there is no nsamp argument in SingleSubject.m). There is one important exception: If you have a between-within (mixed) design, it is by definition only possible to calculate single-subject statistics for your within subjects conditions. For example, say we have a 2x2 between-within design comparing older and younger folks to happy and sad faces. Keep in mind that it is imperative in this type of design to consider factor A as the between subjects factor. Condition 1 is ‘Young_Happy’, condition 2 is ‘Young_Sad’, condition 3 is ‘Old_Happy’, and condition 4 is ‘Old_Sad’. Since age is our between-subjects variable, we may only compare calculate single-subject statistics across levels of factor B because that is our within-subjects variable (face type). In essence we would conduct two 1-way tests: condition 1 minus condition 2, and then condition 3 minus condition 4. No interaction is possible when doing single-subject
 statistics for a between-within design. So in the case of a between-within design and single-subject statistics, STATSLAB requires some additional information in varargin beyond what is expected in GroupStatistics.m. Here is an example,
 
-`[STATS]=SubjectStatistics('STATS_BWAnalysis.mat',0.05,[1 -1]’, {'Young','Old'},{'Happy','Sad'})`
+    [STATS]=SubjectStatistics('STATS_BWAnalysis.mat',0.05,[1 -1]’, {'Young','Old'},{'Happy','Sad'})
 
 Here you can see that varargin now holds an appropriate one-way contrast (which is
 used across all levels of factor A) as well as some new labels. These new labels are basically broad titles for each level, starting with factor A, then followed by factor B. STATSLAB now knows to do two separate single-subject analyses, one comparing ‘Happy’ and ‘Sad’ faces at the ‘Young’ level of factor A, and another analysis comparing ‘Happy’ and ‘Sad’ faces at the ‘Old’ level of factor A. If you had a 2x3 between-within analysis, and you wished to perform single-subject statistics, it would look like this,

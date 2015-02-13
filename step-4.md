@@ -39,8 +39,30 @@ the above example is equivalent to using the ‘all’ option (as all 5 contrast
 
 `[STATS]=GroupFigure_sample('STATS_GFA_Analysis.mat', 'all');`
 
-The group figures produced by the last example can be found in the folder Demo/
-GroupFigure.
+These are the group-level figures produced by the last example, 
+
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/GroupFigure/AE_SE.png)
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/GroupFigure/AH_SH.png)
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/GroupFigure/AE_AH.png)
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/GroupFigure/SE_SH.png)
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/GroupFigure/interaction.png)
+
+***
 
 Potting single-subject statistics presents a number of display challenges because
 of limited screen space and differences in scale across participants. Fortunately,
@@ -76,8 +98,7 @@ themselves as usual. Keep the first value of the Z axis as 0. Again, the C axis 
 specifies the color range, as in the ‘diff’ option above. Note that in all single-subject
 figures, black lines indicate when the CI does not include zero (significant differences).
 Here are some examples of what SubjectFigure.m looks like in the command line with
-various visualization options. The last example produces the figures found in the folder
-Demo/SubjectFigure.
+various visualization options. The last example produces the figures below.
 
     [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1,'FactorB’, [1 2], 'wave','diffcol', [0 0 0], 'CIcol', [0 0 .9], 'yaxis', [-4 4]);
 
@@ -86,3 +107,29 @@ Demo/SubjectFigure.
     [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'FactorB’, [1 2], 'diff', 'caxis', [-4 4]);
 
     [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'all', 'CI_MOE', 'caxis', [-4 4], 'zaxis', [0 1.5]);
+
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/SubjectFigure/AE_SE_sub.png)
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/SubjectFigure/AH_SH_sub.png)
+
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/SubjectFigure/AE_AH_sub.png)
+
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/SubjectFigure/SE_SH_sub.png)
+
+
+***
+
+![](https://github.com/Alcampopiano/STATSLAB/blob/master/MAIN/SubjectFigure/interaction_sub.png)
+
+***

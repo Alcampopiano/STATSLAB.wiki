@@ -86,7 +86,7 @@ Lastly, if you want to see what all possible contrasts look like for your 1-way 
 
 Or if you have a factorial design,
 
-`[conA conB conAB]=con2way(number_of_FactorA_levels, number_of_FactorB_levels)`
+    [conA conB conAB]=con2way(number_of_FactorA_levels, number_of_FactorB_levels)
 
 This will generate all possibilities for you to look at. I suggest using con1way or con2way to better understand how linear contrasts work based on different types of designs. These functions by default will show you pooled comparisons, which you may or may not actually want to test statistically. So learn how things work using these
 ￼functions and these examples, and enter your own contrasts based on your research question. If you have a design with many levels and perhaps 2 factors, you will see that the number of possible comparisons is immense and this can increase type I error. To control for multiple comparisons STATSLAB uses the Rom (1990) method recommended by Wilcox (2012). As usual, the more contrasts you make for a given factor, the harder it will be to reject the null hypothesis. Keep your designs small, it will make life easier.

@@ -38,7 +38,7 @@ SlopeCI.m would look like this in the command line,
 
 `[STATS]=SlopeCI('STATS_Analysis.mat',1,'AE','RTs',170,[.4 .4 .4],[1 1 1])`
 
-This command would produce a scatterplot at 170ms, with the amplitudes from the “AE” condition on the X axis, and the RTs on the Y axis. As ou can see below, the CI would be grayish, and would fade to white as the CI became wider.
+This command would produce a scatterplot at 170ms, with the amplitudes from the “AE” condition on the X axis, and the RTs on the Y axis. As you can see below, the CI would be grayish, and would fade to white as the CI became wider.
 
 ***
 

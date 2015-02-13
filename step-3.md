@@ -53,7 +53,7 @@ followed by Factor B contrasts, and then followed by the interaction contrast. Y
 
 Thus, for your 1X3 design, there are 3 contrasts: (1) condition 1 minus condition 2, (2) condition 1 minus condition 3, and (3) condition 2 minus condition 3. In the MATLAB command line it would appear like so,
 
-`[STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 -1 0; 1 0 -1; 0 1 -1]’)`
+    [STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, [1 -1 0; 1 0 -1; 0 1 -1]’)
 
 Okay, now something trickier. Let us say we have a 2X4 design. Note that there are 8
 conditions. Conditions 1:4 belong to the first level of factor A, and conditions 5:8 belong

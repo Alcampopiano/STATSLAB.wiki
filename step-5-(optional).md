@@ -60,7 +60,9 @@ Here are some examples of WinCorBoot.m in the MATLAB command line.
     [STATS]=WinBootCor('STATS_someanalysis.mat',1,1000,.2,'RT','Condition',3)
 
 In this example, the Y data file (.mat) should only have one column of data for the RTs. Thus, RTs will be correlated with condition 3’s waveform. In the SD study, condition three has the label ‘SE’.
-[STATS]=WinBootCor('STATS_someanalysis.mat',1,1000,.2,{'RTs', 'accuracy'},'FactorAB',1, 'interaction')
+
+    [STATS]=WinBootCor('STATS_someanalysis.mat',1,1000,.2,{'RTs', 'accuracy'},'FactorAB',1, 'interaction')
+
 Here there are 2 Y variables entered, so the Y data file must have 2 columns. In this
 case the first interaction contrast is being correlated with the both Y variables, and this
 test is called “interaction”.

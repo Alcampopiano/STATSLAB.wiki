@@ -8,7 +8,7 @@ study where electrocortical responses were measured during alert (2 hours awake)
 
 https://docs.google.com/folderview?id=0B9MrS-UHiwQEM2J4NjdoQ2xuU2M&usp=docslist_api
 
-One more thing before beginning the tutorial, STATSLAB accumulates important information about your study, and your decisions along the way, in a MATLAB structure called STATS. In the demo folder, double click the file STATS_GFA_Analysis to load it into MATLAB. From there you can explore the contents of the STATS structure (by clicking on it) to get a sense of the information it contains. The STATS structure is the key to everything working properly, so take a look at it as you work through the examples. Let’s begin looking at each stage in the pipeline. <sup>1</sup>
+One more thing before beginning the tutorial, STATSLAB accumulates important information about your study, and your decisions along the way, in a MATLAB structure called STATS. In the demo folder, double click the file STATS_GFA_Analysis.mat to load it into MATLAB. From there you can explore the contents of the STATS structure (by clicking on it) to get a sense of the information it contains. The STATS structure is the key to everything working properly, so take a look at it as you work through the examples. Let’s begin looking at each stage in the pipeline. <sup>1</sup>
 
 
 ***

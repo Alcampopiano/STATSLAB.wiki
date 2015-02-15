@@ -41,7 +41,7 @@ the correlation. For example,
 
 would correlate data from condition 3 with each Y variable. Using condition waveforms in the correlation does not require any more commands and can be used for any
 ￼design. Note that later on when plotting scatterplots, the corresponding condition label will automatically be added to the X axis and the Y label will be added to the Y axis.
-! To use difference waves as the X variable there are always three varargin input arguments, and some subtle differences depending on the design. Furthermore, in order to use difference waves for correlations, you must have previously calculated single-subject statistics (which produces the difference waves). For ‘ww’ designs the first argument in varargin can be 'FactorA', or 'FactorB', or 'FactorAB'. Follow that with a number indicating the contrast (difference wave) you wish to use in the correlation. Then simply make up a label to identify/name your contrasts. Note that this label is automatically added to your scatterplots in subsequent steps. For example,
+To use difference waves as the X variable there are always three varargin input arguments, and some subtle differences depending on the design. Furthermore, in order to use difference waves for correlations, you must have previously calculated single-subject statistics (which produces the difference waves). For ‘ww’ designs the first argument in varargin can be 'FactorA', or 'FactorB', or 'FactorAB'. Follow that with a number indicating the contrast (difference wave) you wish to use in the correlation. Then simply make up a label to identify/name your contrasts. Note that this label is automatically added to your scatterplots in subsequent steps. For example,
 
 `'FactorAB', 1, 'Interaction_comparison'`
 

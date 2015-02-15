@@ -53,7 +53,7 @@ would use the 3rd difference wave (contrast) that was calculated at the 2nd leve
 
 `'FactorA', 2, 'my_main_comparison'`
 
-There is only one factor in a ‘w’ design, and so we always call this FactorA. There is no other possible option. The 2nd contrast would be taken and used in the correlation, and this test would be given the name ‘my_main_comparison’. For a ‘b’ (one-way between subjects measures you can not use difference waves in the correlation, only condition
+There is only one factor in a ‘w’ design, and so we always call this FactorA. There is no other possible option. The 2nd contrast would be taken and used in the correlation, and this test would be given the name ‘my_main_comparison’. For a ‘b’ (one-way between subjects measures you cannot use difference waves in the correlation, only condition
 ￼waveforms. This is because single-subject statistics cannot be calculated in this type of design. 
 Here are some examples of WinCorBoot.m in the MATLAB command line. 
 

@@ -3,7 +3,7 @@ In addition to categorical comparisons, STATSLAB can perform robust measures of 
 
 ### robust correlations - WinBootCor.m
 
-One can use bootstrapping to build an empirical sampling distribution of any statistic. WinBootCor resamples from the X and Y values (keeping appropriate values paired) in order to build the sampling distribution of Pearson’s r. Using this sampling distribution we can calculate p values and CIs. In addition, outliers are controlled for by winsorizing the values in the both X and Y variables separately for every bootstrap sample (Wilcox, 2012).
+One can use bootstrapping to build an empirical sampling distribution of any statistic. WinBootCor.m resamples from the X and Y values (keeping appropriate values paired) in order to build the sampling distribution of Pearson’s r. Using this sampling distribution we can calculate p values and CIs. In addition, outliers are controlled for by winsorizing the values in the both X and Y variables separately for every bootstrap sample (Wilcox, 2012).
 WinBootCor.m requires a .mat file as your Y data (e.g., columns of behavioral measures to be correlated with EEG waveforms). The dimensions of this file are as follows: One column of data for every EEG correlate you wish to test, with as many
 ￼rows as you have subjects. For example, if you have 20 subjects in your dataset and
 you want to correlate RTs, accuracy scores, and scores on an anxiety scale, with some

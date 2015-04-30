@@ -74,7 +74,7 @@ Usage:
 `[STATS]=SubjectFigure(STATS,infodisplay,varargin)`
 
 The first two input arguments in SubjectFigure.m are the same as in GroupFigure.m. However, there are additional optional arguments that can be specified for varargin.
-￼Three different visualizations of single-subject statistics can be generated with SubjectFigure.m: (1) traditional difference waves with CIs, (2) difference waves represented as colorbars, and (3) difference waves represented as colorbars with margin of error statistics (MOE). MOE is simply one arm of the CI and therefore reflects the precision of your estimate (e.g., mean difference = 6mV, but can vary by +/- 10Mv). Describing the MOE is really another way of using CI information (Cumming, 2012). To plot a traditional waveform with a CI use these options,
+￼Three different visualizations of single-subject statistics can be generated with SubjectFigure.m: (1) traditional difference waves with CIs, (2) difference waves represented as colorbars, and (3) difference waves represented as colorbars with margin of error statistics (MOE). MOE is simply one arm of the CI and therefore reflects the precision of your estimate (e.g., mean difference = 6uV, but can vary by +/- 10uV). Describing the MOE is really another way of using CI information (Cumming, 2012). To plot a traditional waveform with a CI use these options,
 
 `'plottype', 'wave', 'diffcol', [.8 0 0], 'CIcol', [0 .9 0], 'yaxis', [-4 4]`
 

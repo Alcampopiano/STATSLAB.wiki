@@ -76,11 +76,11 @@ Usage:
 The first two input arguments in SubjectFigure.m are the same as in GroupFigure.m. However, there are additional optional arguments that can be specified for varargin.
 ￼Three different visualizations of single-subject statistics can be generated with SubjectFigure.m: (1) traditional difference waves with CIs, (2) difference waves represented as colorbars, and (3) difference waves represented as colorbars with margin of error statistics (MOE). MOE is simply one arm of the CI and therefore reflects the precision of your estimate (e.g., mean difference = 6mV, but can vary by +/- 10Mv). Describing the MOE is really another way of using CI information (Cumming, 2012). To plot a traditional waveform with a CI use these options,
 
-`'wave', 'diffcol', [.8 0 0], 'CIcol' [0 .9 0] 'yaxis', [-4 4]`
+`'plottype', 'wave', 'diffcol', [.8 0 0], 'CIcol', [0 .9 0], 'yaxis', [-4 4]`
 
 This option is nice because it mirrors the group figure visually. However, with a large number of subjects the waves will get too squished due to a lack of vertical screen space. 'diffcol' and it’s value of [.8 0 0], specify the color of the difference wave as an RGB vector in the range of 0-1. The first number corresponds to red, the second to green, and the third to blue (hence RGB). Likewise, 'CIcol' and its value of [0 .9 0], specify the color of the CI. 'yaxis', and its value of [-4 4], specify the range of the y axis. If any of these options are omitted, defaults will be used. Sometimes I like to generate the figures with default Y axis limits just to get a sense of what scale range would be appropriate to apply to all subjects, then simply run the function again specifying the Y axis range. To save on vertical space we can convert the difference waves to colorbars using these options,
 
-`'diff', 'caxis', [-4 4]`
+`'plottype', 'diff', 'caxis', [-4 4]`
 
 The C axis specifies the color range, which for these types of plots is identical as the Y axis range in the previous example. If you do not specify a C axis range, every subject will be plotted on their own scale. However, unless you have a very homogenous group
 ￼in terms of amplitude range, this will make subjects very hard to compare to one
@@ -91,22 +91,22 @@ show the CIs, and it’s a sad day in statistics land when we omit CIs (Cumming,
 The solution is to display MOE information to give a sense of the width of the CI and
 thus the precision and accuracy of our estimate. This is accomplished like so,
 
-`'CI_MOE', 'caxis', [-4 4], 'zaxis', [0 3]`
+`'plottype', 'CI_MOE', 'caxis', [-4 4], 'zaxis', [0 3]`
 
 The Z axis option is the MOE range to plot. Leave it out and subjects will be scaled to
 themselves as usual. Keep the first value of the Z axis as 0. Again, the C axis range
 specifies the color range, as in the ‘diff’ option above. Note that in all single-subject
 figures, black lines indicate when the CI does not include zero (significant differences).
-Here are some examples of what SubjectFigure.m looks like in the command line with
+The MOE plot is the default single-subject figure. So you can omit the 'plottype' and 'CI_MOE' arguments if you want. Here are some examples of what SubjectFigure.m looks like in the command line with
 various visualization options. The last example produces the figures below.
 
-    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1,'FactorB’, [1 2], 'wave','diffcol', [0 0 0], 'CIcol', [0 0 .9], 'yaxis', [-4 4]);
+    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1,'FactorB', [1 2], 'plottype', 'wave','diffcol', [0 0 0], 'CIcol', [0 0 .9], 'yaxis', [-4 4]);
 
-    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'FactorB', [1 2], 'diff');
+    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'FactorB', [1 2], 'plottype', 'diff');
 
-    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'FactorB’, [1 2], 'diff', 'caxis', [-4 4]);
+    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'FactorB’, [1 2], 'plottype', 'diff', 'caxis', [-4 4]);
 
-    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'all', 'CI_MOE', 'caxis', [-4 4], 'zaxis', [0 1.5]);
+    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'all', 'plottype', 'CI_MOE', 'caxis', [-4 4], 'zaxis', [0 1.5]);
 
 
 ***

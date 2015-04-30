@@ -106,7 +106,7 @@ various visualization options. The last example produces the figures below.
 
     [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'FactorB’, [1 2], 'plottype', 'diff', 'caxis', [-4 4]);
 
-    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'all', 'plottype', 'CI_MOE', 'caxis', [-4 4], 'zaxis', [0 1.5]);
+    [STATS]=SubjectFigure('STATS_GFA_Analysis.mat',1, 'all', 'caxis', [-4 4], 'zaxis', [0 1.5]);
 
 
 ***

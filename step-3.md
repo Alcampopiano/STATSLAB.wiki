@@ -12,9 +12,13 @@ Usage:
 
 **STATS** - this is the STATS structure filename as described above.
 
-**condfiles** - This is the name of a .mat file containing the filenames of each subject by condition in your analysis. Normally this input is left empty, in which case a GUI will appear that will let you select the necessary files for each condition. If you are scripting with STATSLAB and you do not want to see a GUI for selecting files, construct condfiles ahead of time as a cell array. For example for a study with 4 conditions the following MATLAB loop would construct condfiles,
+**condfiles** - This is the name of a .mat file containing the filenames of each subject by condition in your analysis. Normally this input is left empty like so,
 
-    condnames={'face' , 'house', 'car', 'butterfly'};
+`''`
+
+in which case a GUI will appear that will let you select the necessary files for each condition. If you are scripting with STATSLAB and you do not want to see a GUI for selecting files, construct condfiles ahead of time as a cell array. For example for a study with 4 conditions the following MATLAB loop would construct condfiles,
+
+    condnames={'face' 'house' 'car' 'butterfly'};
     numconds=4;
 
     for i=1:numconds;
@@ -22,10 +26,6 @@ Usage:
         condfiles_subs{1,i}(:,1)=tempfname;
     end
     save('condfiles_for_my_analysis.mat', 'condfiles_subs');
-
-
-
-
 
 **alpha** - arbitrary significance cutoff value. This will be corrected using Rom’s (1990) method for correcting for multiple comparisons. See varargin for usage.
 

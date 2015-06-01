@@ -12,6 +12,21 @@ Usage:
 
 **STATS** - this is the STATS structure filename as described above.
 
+**condfiles** - This is the name of a .mat file containing the filenames of each subject by condition in your analysis. Normally this input is left empty, in which case a GUI will appear that will let you select the necessary files for each condition. If you are scripting with STATSLAB and you do not want to see a GUI for selecting files, construct condfiles ahead of time as a cell array. For example for a study with 4 conditions the following MATLAB loop would construct condfiles,
+
+    condnames={'face' , 'house', 'car', 'butterfly'};
+    numconds=4;
+
+for i=1:numconds;
+    tempfname=uigetfile('*.mat', [select the bootstrapped files in the ', condnames{i}, ' condition'], 'MultiSelect', 'On');
+condfiles_subs{1,i}(:,1)=tempfname;
+end
+save('condfiles_for_my_analysis.mat', 'condfiles_subs');
+
+
+
+
+
 **alpha** - arbitrary significance cutoff value. This will be corrected using Rom’s (1990) method for correcting for multiple comparisons. See varargin for usage.
 
 **￼nsamp** - the number of resamples from the group you wish to take (e.g., 599, 1000, 50000, etc...). In other words, we need to resample with replacement from the subjects themselves in order to build a sampling distribution with which to calculate statistics. This is an estimate of the sampling distribution we would have if we were to go out into the world and take nsamp random samples. If you do not believe that resampling from the group is important, STATSLAB also calculates the group statistics that you would get without resampling from the group, which are much less conservative, but perhaps not as generalizable. Resampling takes time. Grab a coffee or run overnight if you have a large sample.

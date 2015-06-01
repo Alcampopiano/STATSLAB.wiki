@@ -16,7 +16,7 @@ Usage:
 
 `''`
 
-in which case a GUI will appear that will let you select the necessary files for each condition. If you are scripting with STATSLAB and you do not want to see a GUI for selecting files, construct condfiles ahead of time as a cell array. For example for a study with 4 conditions the following MATLAB loop would construct condfiles,
+in which case a GUI will appear that will let you select the necessary files for each condition. If you do not want to see a GUI for selecting files you may construct condfiles ahead of time in the form of a cell array. For example, in a study with 4 conditions the following MATLAB loop would construct condfiles,
 
     condnames={'face' 'house' 'car' 'butterfly'};
     numconds=4;

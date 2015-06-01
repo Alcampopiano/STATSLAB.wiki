@@ -8,7 +8,7 @@ Let’s begin with how to use GroupStatistics.m.
 
 Usage:
 
-`[STATS]=GroupStatistics(STATS,alpha,nsamp,varargin)`
+`[STATS]=GroupStatistics(STATS,condfiles,alpha,nsamp,varargin)`
 
 **STATS** - this is the STATS structure filename as described above.
 
@@ -67,7 +67,7 @@ Finally, because this is a factorial design, we can look at the interaction. Her
 
 I know this seems strange, but this configuration denotes (AE-AH) - (SE-SH), in other words, the difference of the difference, which is by definition an interaction. Altogether, GroupStatistics.m in the command line would look like this if we specified all non-pooled linear contrasts for each factor and the interaction, and used alpha = .05.
 
-    [STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, 'FWE', 'Rom', 'conA', [1 0 -1 0; 0 1 0 -1]', 'conB', [1 -1 0 0; 0 0 1 -1]', 'conAB', [1 -1 -1 1]')
+    [STATS]=GroupStatistics('STATS_GFA_Analysis.mat','',.05, 'FWE', 'Rom', 'conA', [1 0 -1 0; 0 1 0 -1]', 'conB', [1 -1 0 0; 0 0 1 -1]', 'conAB', [1 -1 -1 1]')
 
 If you have a factorial design, you must specify some contrast for factor A, B, and the interaction. If you are not interested in looking at, for example, any factor B comparisons at all, you must still type contrasts for that factor. Just don’t bother interpreting the results later on, if that is what you want. In most cases, you will want to look at at least one comparison for each factor and interaction. Let’s look at more examples. What if we only have one factor, as in a 1x3 design? All possible (non- pooled) linear contrasts would look like this,
 
@@ -75,7 +75,7 @@ If you have a factorial design, you must specify some contrast for factor A, B, 
 
 Thus, for your 1X3 design, there are 3 contrasts: (1) condition 1 minus condition 2, (2) condition 1 minus condition 3, and (3) condition 2 minus condition 3. In the MATLAB command line it would appear like so,
 
-    [STATS]=GroupStatistics('STATS_GFA_Analysis.mat',.05, 'FWE', 'Rom', 'conA', [1 -1 0; 1 0 -1; 0 1 -1]')
+    [STATS]=GroupStatistics('STATS_GFA_Analysis.mat','',.05, 'FWE', 'Rom', 'conA', [1 -1 0; 1 0 -1; 0 1 -1]')
 
 Okay, now something trickier. Let us say we have a 2X4 design. Note that there are 8
 conditions. Conditions 1:4 belong to the first level of factor A, and conditions 5:8 belong

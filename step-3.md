@@ -17,11 +17,11 @@ Usage:
     condnames={'face' , 'house', 'car', 'butterfly'};
     numconds=4;
 
-for i=1:numconds;
-    tempfname=uigetfile('*.mat', [select the bootstrapped files in the ', condnames{i}, ' condition'], 'MultiSelect', 'On');
-condfiles_subs{1,i}(:,1)=tempfname;
-end
-save('condfiles_for_my_analysis.mat', 'condfiles_subs');
+    for i=1:numconds;
+        tempfname=uigetfile('*.mat', [select the bootstrapped files in the ', condnames{i},' condition'],'MultiSelect', 'On');
+        condfiles_subs{1,i}(:,1)=tempfname;
+    end
+    save('condfiles_for_my_analysis.mat', 'condfiles_subs');
 
 
 

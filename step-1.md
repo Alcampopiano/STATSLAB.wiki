@@ -13,7 +13,7 @@ Inputs:
 `{'AE' 'AH' 'SE' 'SH'}`
 
 These labels correspond to the condition names I’ve decided to give in the SD study
-￼(awake easy, awake hard, etc). You can name your conditions anything you wish. For example, a study with only three conditions might look like this:
+(awake easy, awake hard, etc). You can name your conditions anything you wish. For example, a study with only three conditions might look like this:
 
 `{'Face' 'House' 'Butterfly'}`
 

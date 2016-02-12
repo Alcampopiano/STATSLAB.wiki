@@ -28,4 +28,4 @@ How to:
 ***
 
 
-<sup>1</sup> A common complaint is that popular software packages only include functions for traditional hypothesis tests and so researches have no choice but to use them. That is no longer the case as several programs are now available and are easy to use (e.g., Wilcox’s robust statistics package for R (2010), ERP PCA toolkit (Dien, 2015), and LIMO EEG (Pernet et al., 2011).
+<sup>1</sup> A common complaint is that popular software packages only include functions for traditional hypothesis tests and so researches have no choice but to use them. This is no longer the case as several programs are now freely available (e.g., Wilcox’s robust statistics package for R (2010), ERP PCA toolkit (Dien, 2015), and LIMO EEG (Pernet et al., 2011).

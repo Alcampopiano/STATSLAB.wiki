@@ -11,7 +11,11 @@ Features:
 * Generates publish-quality figures 
 * Correlate ERP waveforms with external measures and create scatterplots and LOWESS curves
 
+How to: 
+
 * The newest documentation is built into the statslab GUI. Simply type statslab into the matlab command line to see the GUI and documentation.
+
+***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Traditional parametric methods for comparing groups and measuring associations are not robust to violations of assumptions (Wilcox, 2012). Over the last half century, statisticians have documented the many scenarios under which traditional methods fail miserably, calling into question many ongoing practices in psychology today (Tukey, 1960). Such non-robust methods include Student’s t-test, ANOVA, and Pearson’s r (Tukey, 1960; Huber, 1964; Hampel 1968; Wilcox, 1996a; Cressie & Whitford, 1986; Algina, Oshima, & Lin, 1994). Furthermore, there is no corrective technique (e.g., logarithmic or Box-Cox transformations) that is able to salvage these methods when faced with nonnormality and outliers (Docksum & Wong, 1983; Rasmussen, 1989; Thompson & Amman, 1990). Despite fifty years of evidence against traditional methods, and no evidence to the contrary, they are still routinely being used in psychology. As a result, avoidable Type I and type II errors continue to continue (Wilcox, 1998; Open Science Collaboration, 2015). The latest reproducibility project claims that only 39% of psychological science is replicable, a number that should get higher if modern methods are adopted. At the very least psychology could do better as a cumulative science. 
 

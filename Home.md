@@ -13,7 +13,7 @@ Features:
 
 How to: 
 
-* The newest documentation is built into the statslab GUI. Simply type statslab into the matlab command line to see the GUI and documentation.
+* The newest documentation is built into the STATSLAB GUI. Simply download STATSLAB, put it on your MATLAB path (along with EEGLAB), and type statslab into the command line to see the GUI and documentation.
 
 ***
 

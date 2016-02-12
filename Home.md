@@ -4,7 +4,7 @@ Features:
 
 * Fully functional GUI with built-in documentation 
 * Robust statistics on scalp and independent components
-* analyse standard microvolts, GFA, time-frequency, and residual IC activity
+* Analyse standard microvolts, GFA, time-frequency, and residual IC activity
 * Single-subject and group-level statistics
 * Within, between, and mixed designs
 * Factorial designs with any number of levels

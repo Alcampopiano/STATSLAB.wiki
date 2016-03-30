@@ -2,14 +2,14 @@
 
 Features:
 
-* Fully functional GUI with built-in documentation 
-* Robust statistics on scalp and independent components
-* Analyse standard microvolts, GFA, time-frequency, and residual IC activity
-* Single-subject and group-level statistics
-* Within, between, and mixed designs
-* Factorial designs with any number of levels
-* Generates publish-quality figures 
+* GUI with built-in documentation (no programming knowledge required)
+* Percentile bootstrap test using trimmed means 
+* Analyze scalp and independent components data (ICA)
+* Dependent variables include microvolts, global-field power, and time-frequency measures (ERSP, ITC)
+* Single-subject and group-level hypothesis tests
+* Interactive figures allow you to display difference waves, topographies, CIs, p values, and more
 * Correlate ERP waveforms with external measures and create scatterplots and LOWESS curves
+* All statistics are stored in an easy-to-navigate structure
 
 How to: 
 

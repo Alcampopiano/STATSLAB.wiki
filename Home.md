@@ -5,7 +5,7 @@ Features:
 * GUI with built-in documentation (no programming knowledge required)
 * Percentile bootstrap test using trimmed means 
 * Analyze scalp and independent components data (ICA)
-* Dependent variables include microvolts, global-field power, and time-frequency measures (ERSP, ITC)
+* Measure microvolts, global-field power, and time-frequency measures (ERSP, ITC)
 * Single-subject and group-level hypothesis tests
 * Interactive figures allow you to visualize difference waves, topographies, CIs, and p values
 * Correlate ERPs with external measures and create scatterplots and LOWESS curves

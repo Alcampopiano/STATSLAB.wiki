@@ -7,7 +7,7 @@ Features:
 * Analyze scalp and independent components data (ICA)
 * Dependent variables include microvolts, global-field power, and time-frequency measures (ERSP, ITC)
 * Single-subject and group-level hypothesis tests
-* Interactive figures allow you to display difference waves, topographies, CIs, p values, and more
+* Interactive figures allow you to visualize difference waves, topographies, CIs, and p values
 * Correlate ERP waveforms with external measures and create scatterplots and LOWESS curves
 * All statistics are stored in an easy-to-navigate structure
 

@@ -13,6 +13,7 @@ Features:
 * Interactive figures allow you to visualize difference waves, topographies, CIs, and p values
 * Correlate ERPs with external measures and create scatterplots and LOWESS curves
 * All statistics are stored in an easy-to-navigate structure
+* Family-Wise-Error correction across the entire timecourse/spectrum
 
 How to: 
 

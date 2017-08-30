@@ -1,5 +1,8 @@
 ## STATSLAB: A MATLAB Toolbox for Performing the Percentile Bootstrap Test on Electroencephalographic Data
 
+Video Tutorial:
+https://www.youtube.com/watch?v=U0lukdtVDvY
+
 Features:
 
 * GUI with built-in documentation (no programming knowledge required)

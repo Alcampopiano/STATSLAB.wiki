@@ -21,7 +21,7 @@ How to:
 * The newest documentation is built into the STATSLAB GUI. Simply download STATSLAB, put it on your MATLAB path (along with EEGLAB), and type statslab into the command line to see the GUI and documentation.
 
 ***
-Also see other advanced toolboxes for robust statistics:
+Other advanced toolboxes for robust statistics:
 
 - LIMO EEG (Pernet et al., 2011)
 - Rand Wilcox’s robust statistics package for R (2010)

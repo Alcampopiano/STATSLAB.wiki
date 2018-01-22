@@ -1,4 +1,4 @@
-## STATSLAB: An open-source EEG toolbox for computing robust, single-subject statistics
+## STATSLAB: An open-source EEG toolbox for computing robust single-subject statistics
 
 
 Video Tutorial:
